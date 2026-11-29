@@ -14,7 +14,7 @@ One JSON file per client. `clients/*.json` ship with the kit (the Eurokafa examp
 | `functional_sources` | yes      | paths the functional agent may read: docs, how-tos, config, screenshots. May be empty |
 | `technical_sources`  | yes      | paths the technical agent reads: code, schema                              |
 | `data`               | no       | `kind`, `schema` (path), `query`: a command that runs ONE read-only SELECT, with `<SQL>` as the placeholder. Local or test data only |
-| `contacts[]`         | yes      | `name`, `side` (client / ours), `role`, optional `reach_via`               |
+| `contacts[]`         | yes      | `name`, `side` (`client` or `internal`), `role`, optional `reach_via`               |
 | `communication`      | yes      | how to word questions for this client                                      |
 | `rules[]`            | no       | rules that always apply (UAT, approvals…)                                  |
 | `specifics[]`        | no       | anything else the agents should know                                       |

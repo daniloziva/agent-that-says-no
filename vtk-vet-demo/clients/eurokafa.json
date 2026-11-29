@@ -37,7 +37,7 @@
     },
     {
       "name": "Marko",
-      "side": "vetatek",
+      "side": "internal",
       "role": "vodi klijenta; sva pitanja Jeci idu preko njega"
     }
   ],
