@@ -8,7 +8,7 @@ separately:
 | [vtk-vet-demo/](vtk-vet-demo/) | `vtk-vet-demo` | the agent kit guests clone: agents, orchestrator, client maps, setup |
 | [eurokafa-demo/](eurokafa-demo/) | `eurokafa-demo` | the invented client system the agents look at |
 
-The kit never contains client code: `/vtk-setup eurokafa` copies `eurokafa-demo/` into
+The kit never contains client code: `/setup eurokafa` copies `eurokafa-demo/` into
 `vtk-vet-demo/workspace/` (or clones it from GitHub once it is published separately).
 
 Build status and open decisions: [PLAN.md](PLAN.md).
@@ -20,8 +20,8 @@ cd vtk-vet-demo && claude
 ```
 
 ```
-/vtk-setup eurokafa
-/vtk-vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
+/setup eurokafa
+/vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
 ```
 
 Requires Claude Code, git and Node 22+.

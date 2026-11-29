@@ -2,7 +2,7 @@
   "name": "eurokafa-demo",
   "private": true,
   "type": "module",
-  "description": "Izmišljeni sistem klijenta za vtk-vet demo: kupci, porudžbine, ručni unos uplata.",
+  "description": "Izmišljeni sistem klijenta za vet demo: kupci, porudžbine, ručni unos uplata.",
   "engines": {
     "node": ">=20"
   },

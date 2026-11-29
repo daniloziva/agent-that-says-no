@@ -8,7 +8,7 @@ on (ASM).
 This is the kit from the talk. It ships with one example client, Eurokafa, so you can run exactly
 what the talk showed, then point it at one of your own clients.
 
-> The kit never contains client code. It points at it: `/vtk-setup` clones a client's repos into
+> The kit never contains client code. It points at it: `/setup` clones a client's repos into
 > `workspace/`, the same way for the example client and for yours.
 
 ## Prerequisites
@@ -26,12 +26,12 @@ git clone https://github.com/daniloziva/vtk-vet-demo.git && cd vtk-vet-demo && c
 Inside Claude Code:
 
 ```
-/vtk-setup eurokafa
-/vtk-vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
+/setup eurokafa
+/vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
 ```
 
-`/vtk-setup eurokafa` clones the example client system (`eurokafa-demo`) into `workspace/`, installs
-it and seeds its database. `/vtk-vet` writes one file to `register/`.
+`/setup eurokafa` clones the example client system (`eurokafa-demo`) into `workspace/`, installs
+it and seeds its database. `/vet` writes one file to `register/`.
 
 Then compare that file with [expected/eurokafa.md](expected/eurokafa.md), or let the checker do the
 first pass:
@@ -53,7 +53,7 @@ cd workspace/eurokafa-demo && npm run dev   # http://localhost:3000
 ## (b) One of your own clients
 
 ```
-/vtk-add-client
+/add-client
 ```
 
 It asks for the client's name, repo URLs, where the docs live, who the contacts are and how to talk to
@@ -61,7 +61,7 @@ them, and any rules (like "always a detailed UAT"). It writes `clients/local/<sl
 the repos into `workspace/`. Both folders are gitignored.
 
 ```
-/vtk-vet <Client>: "<a real request from that client>"
+/vet <Client>: "<a real request from that client>"
 ```
 
 ### Worth knowing before you do
@@ -83,7 +83,7 @@ the repos into `workspace/`. Both folders are gitignored.
 | `technical` | code; runs read-only `SELECT`s | write anything |
 | `value` | the draft: findings, questions, proposals | write anything; it's the one that says no |
 
-The `vtk-vet` skill orchestrates: functional and technical run in parallel, the draft goes to `value`,
+The `vet` skill orchestrates: functional and technical run in parallel, the draft goes to `value`,
 and the result is written to `register/<date>-<client>-<summary>.md`.
 
 **Read-only towards clients, enforced twice:**
@@ -100,9 +100,9 @@ and the result is written to `register/<date>-<client>-<summary>.md`.
   agents/functional.md       docs only
   agents/technical.md        code + read-only data queries
   agents/value.md            the agent that says no
-  skills/vtk-vet/            the orchestrator and the register template
-  commands/vtk-setup.md      clones a client's repos into workspace/
-  commands/vtk-add-client.md onboarding for your own client
+  skills/vet/            the orchestrator and the register template
+  commands/setup.md      clones a client's repos into workspace/
+  commands/add-client.md onboarding for your own client
   hooks/guard-writes.mjs     blocks writes outside register/
   settings.json
 clients/

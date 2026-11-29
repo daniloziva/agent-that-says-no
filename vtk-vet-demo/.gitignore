@@ -1,8 +1,8 @@
-# client repos cloned by /vtk-setup
+# client repos cloned by /setup
 workspace/*
 !workspace/.gitkeep
 
-# your own clients, written by /vtk-add-client: never committed
+# your own clients, written by /add-client: never committed
 clients/local/*
 !clients/local/.gitkeep
 

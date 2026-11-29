@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// vtk-vet guard: the kit writes only to register/ (and clients/local/ during onboarding).
+// vet guard: the kit writes only to register/ (and clients/local/ during onboarding).
 // It never changes a client's code. Second line of defence after the agents' tool lists
 // and the deny rules in settings.json.
 //
@@ -16,7 +16,7 @@ const tool = input.tool_name
 const args = input.tool_input || {}
 
 function block(msg) {
-  process.stderr.write(`vtk-vet guard: ${msg}\n`)
+  process.stderr.write(`vet guard: ${msg}\n`)
   process.exit(2)
 }
 
@@ -30,7 +30,7 @@ if (tool === 'Bash') {
     /\bgit\b[^|;&]*\b(commit|push|reset|checkout|switch|clean|apply|am|rebase|merge|restore|stash|rm|mv)\b/.test(cmd) ||
     /\bnpm\b[^|;&]*\b(install|i|ci|update|uninstall|run\s+(seed|migrate|db:\S+))\b/.test(cmd)
   if (touchesWorkspace && writes && !/^node scripts\/setup-client\.mjs\b/.test(cmd.trim())) {
-    block('this command looks like it changes a client repo under workspace/. vtk-vet is read-only towards clients.')
+    block('this command looks like it changes a client repo under workspace/. vet is read-only towards clients.')
   }
   process.exit(0)
 }
@@ -40,6 +40,6 @@ if (!target) process.exit(0)
 const rel = relative(root, isAbsolute(target) ? target : resolve(root, target)).split('\\').join('/')
 const ok = WRITABLE.some((dir) => rel === dir || rel.startsWith(`${dir}/`))
 if (!ok) {
-  block(`writing ${rel} is not allowed. vtk-vet writes only to register/ (and clients/local/ when onboarding a client).`)
+  block(`writing ${rel} is not allowed. vet writes only to register/ (and clients/local/ when onboarding a client).`)
 }
 process.exit(0)

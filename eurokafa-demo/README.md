@@ -1,6 +1,6 @@
 # eurokafa-demo
 
-Izmišljeni sistem klijenta za demo **vtk-vet**: mala aplikacija za kupce, porudžbine i ručni unos
+Izmišljeni sistem klijenta za demo **vet**: mala aplikacija za kupce, porudžbine i ručni unos
 uplata jedne distribucije kafe. **Svi podaci su izmišljeni** (kafići, PIB-ovi koji počinju sa 999,
 telefoni sa 555, adrese @example.com).
 

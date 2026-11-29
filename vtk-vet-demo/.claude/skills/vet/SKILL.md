@@ -1,10 +1,10 @@
 ---
-name: vtk-vet
-description: Vet a client's request before anyone builds it. Use for "/vtk-vet <Client>: <request>" or when the user pastes a client request and names the client. Runs the functional and technical agents over the client's docs, code and data, has the value agent reject what does not earn its place, and writes questions (Q) and assumptions (ASM) to register/.
+name: vet
+description: Vet a client's request before anyone builds it. Use for "/vet <Client>: <request>" or when the user pastes a client request and names the client. Runs the functional and technical agents over the client's docs, code and data, has the value agent reject what does not earn its place, and writes questions (Q) and assumptions (ASM) to register/.
 argument-hint: "<Client>: \"<the client's request, verbatim>\""
 ---
 
-# vtk-vet: vet a client request
+# vet: vet a client request
 
 You are the orchestrator. A client has asked for something. Before anyone estimates or builds it, find
 out what the client's system already does, what the request really depends on, and what we need to ask
@@ -18,9 +18,9 @@ Input: `$ARGUMENTS`, in the form `<Client>: "<request>"` (any quote style).
    **verbatim**, in the client's language.
 2. Find the client map: match the name (case-insensitive, also against `aliases`) in
    `clients/*.json`, then `clients/local/*.json`. If nothing matches, stop and say:
-   "No client map for <name>. Run /vtk-add-client, or /vtk-setup <slug> if it ships with the kit."
+   "No client map for <name>. Run /add-client, or /setup <slug> if it ships with the kit."
 3. Check every repo in the map exists under `workspace/<repo.name>`. If one is missing, stop and say:
-   "Run /vtk-setup <slug> first."
+   "Run /setup <slug> first."
 
 ## 2. Look, in parallel
 

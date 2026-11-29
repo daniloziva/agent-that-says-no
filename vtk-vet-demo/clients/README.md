@@ -1,12 +1,12 @@
 # Client maps
 
 One JSON file per client. `clients/*.json` ship with the kit (the Eurokafa example);
-`clients/local/*.json` are your own clients, written by `/vtk-add-client` and **gitignored**.
+`clients/local/*.json` are your own clients, written by `/add-client` and **gitignored**.
 
 | Field                | Required | What it is                                                                 |
 | -------------------- | -------- | -------------------------------------------------------------------------- |
 | `slug`               | yes      | lowercase id, used in commands and file names                              |
-| `name`               | yes      | how you write the client's name in `/vtk-vet <Name>: …`                    |
+| `name`               | yes      | how you write the client's name in `/vet <Name>: …`                    |
 | `aliases`            | no       | other spellings that should match                                          |
 | `language`           | yes      | language for questions and the register, e.g. `sr-Latn`, `en`              |
 | `about`              | no       | one or two sentences on the client's business                              |

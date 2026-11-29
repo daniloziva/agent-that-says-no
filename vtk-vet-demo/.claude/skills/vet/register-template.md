@@ -48,4 +48,4 @@ ASM2. …
 <one or two sentences: what goes to the client, through whom>
 
 ---
-_vtk-vet, agenti: functional, technical, value. Klijentov sistem nije menjan._
+_vet, agenti: functional, technical, value. Klijentov sistem nije menjan._

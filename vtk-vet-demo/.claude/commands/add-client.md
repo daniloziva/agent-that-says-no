@@ -1,9 +1,9 @@
 ---
-description: Onboard one of your own clients for vtk-vet - asks a few questions, writes clients/local/<slug>.json, then clones the repos.
+description: Onboard one of your own clients for vet - asks a few questions, writes clients/local/<slug>.json, then clones the repos.
 allowed-tools: Read, Glob, Write(clients/local/**), Bash(node scripts/setup-client.mjs:*), AskUserQuestion
 ---
 
-Onboard a new client for vtk-vet. Ask the questions below **one or two at a time**, in plain words, and
+Onboard a new client for vet. Ask the questions below **one or two at a time**, in plain words, and
 offer a sensible default for each. Use the answers to write `clients/local/<slug>.json` in the shape of
 [clients/eurokafa.json](../../clients/eurokafa.json) (field reference: [clients/README.md](../../clients/README.md)).
 
@@ -34,7 +34,7 @@ Then:
 - Show the JSON and ask for a yes before writing it.
 - Write it to `clients/local/<slug>.json`. This folder is gitignored: it stays on this machine.
 - Run `node scripts/setup-client.mjs <slug>`.
-- Finish with the next step: `/vtk-vet <Client>: "<a real request from that client>"`.
+- Finish with the next step: `/vet <Client>: "<a real request from that client>"`.
 
 Never write outside `clients/local/`. Never put passwords, tokens or connection strings with
 credentials in the JSON.

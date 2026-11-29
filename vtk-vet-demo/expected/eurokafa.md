@@ -3,7 +3,7 @@
 What a good run of
 
 ```
-/vtk-vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
+/vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
 ```
 
 should find. A live agent will not reproduce the film word for word. **Check the three findings; the

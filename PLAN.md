@@ -46,10 +46,10 @@ built to make it true.
 ## 3. Build vtk-vet-demo
 
 - [x] Agents: `functional` (Read, Glob, Grep), `technical` (+ Bash, read-only), `value` (the one that says no)
-- [x] Orchestrator skill `vtk-vet` + register template
-- [x] `/vtk-setup` (via `scripts/setup-client.mjs`: copies from `../eurokafa-demo` in this repo,
+- [x] Orchestrator skill `vet` + register template
+- [x] `/setup` (via `scripts/setup-client.mjs`: copies from `../eurokafa-demo` in this repo,
       clones from GitHub once split) — tested: copies, installs, seeds
-- [x] `/vtk-add-client` (interactive, writes `clients/local/<slug>.json`)
+- [x] `/add-client` (interactive, writes `clients/local/<slug>.json`)
 - [x] `clients/eurokafa.json` with the film's specifics
 - [x] Read-only enforced twice: agents' tool lists + `settings.json` deny rules and a PreToolUse hook
       (hook tested against writes to register/, workspace/, clients/local/ and Bash writes)
@@ -57,7 +57,7 @@ built to make it true.
 
 ## 4. Dry-run Eurokafa five times from a fresh clone
 
-For each run: fresh clone, `/vtk-setup eurokafa`, `/vtk-vet …`, then
+For each run: fresh clone, `/setup eurokafa`, `/vet …`, then
 `node scripts/check-register.mjs register/<file>.md eurokafa` and a read against `expected/eurokafa.md`.
 When something drifts, tighten the docs or the agent prompts, **not the expected file**.
 
@@ -69,7 +69,7 @@ When something drifts, tighten the docs or the agent prompts, **not the expected
 
 ## 5. Test onboarding
 
-- [ ] `/vtk-add-client` on a second invented client
+- [ ] `/add-client` on a second invented client
 - [ ] Privately, on one of your own repos (never committed: `clients/local/` is gitignored)
 
 ## 6. Publish

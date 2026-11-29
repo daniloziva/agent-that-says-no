@@ -18,7 +18,7 @@ if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
 
 const mapPath = [join(kit, 'clients', `${slug}.json`), join(kit, 'clients', 'local', `${slug}.json`)].find(existsSync)
 if (!mapPath) {
-  console.error(`No client map for "${slug}" in clients/ or clients/local/. Run /vtk-add-client first.`)
+  console.error(`No client map for "${slug}" in clients/ or clients/local/. Run /add-client first.`)
   process.exit(1)
 }
 const map = JSON.parse(readFileSync(mapPath, 'utf8'))
@@ -55,4 +55,4 @@ for (const repo of map.repos ?? []) {
   for (const cmd of repo.setup ?? []) run(cmd, dest)
 }
 
-console.log(`\nReady. Next: /vtk-vet ${map.name}: "<the client's request>"`)
+console.log(`\nReady. Next: /vet ${map.name}: "<the client's request>"`)
