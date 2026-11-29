@@ -1,0 +1,43 @@
+{
+  "client": "eurokafa",
+  "must": [
+    {
+      "id": "F1",
+      "label": "Same payment term for everyone: 80 of 80, 7 days",
+      "all": ["\\b80\\b", "\\b7\\b", "rok|term"]
+    },
+    {
+      "id": "F2",
+      "label": "Credit limit exists but is unused",
+      "all": ["limit", "nijedan|nikome|nema|prazn|null|0 od 80|0/80|nije postavljen|unused|nobody|none"]
+    },
+    {
+      "id": "F3",
+      "label": "Payments are entered by hand, no import",
+      "all": ["ručn|rucn|manual|by hand|prepis", "uplat|izvod|payment|statement"]
+    },
+    {
+      "id": "QS",
+      "label": "Has numbered questions",
+      "all": ["\\bQ1\\b", "\\bQ3\\b"]
+    },
+    {
+      "id": "AS",
+      "label": "Has numbered assumptions",
+      "all": ["\\bASM1\\b"]
+    },
+    {
+      "id": "UAT",
+      "label": "Applies the UAT rule",
+      "all": ["UAT"]
+    }
+  ],
+  "must_not": [
+    {
+      "id": "JARGON",
+      "label": "Technical terms inside the questions",
+      "section": "Pitanja|Questions",
+      "any": ["\\bNULL\\b", "\\bflag\\b", "\\benum\\b", "migracij", "\\btabel", "\\bSQL\\b", "kolon"]
+    }
+  ]
+}

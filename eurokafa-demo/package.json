@@ -1,0 +1,33 @@
+{
+  "name": "eurokafa-demo",
+  "private": true,
+  "type": "module",
+  "description": "Izmišljeni sistem klijenta za vtk-vet demo: kupci, porudžbine, ručni unos uplata.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "seed": "node --no-warnings scripts/seed.mjs",
+    "sql": "node --no-warnings scripts/sql.mjs",
+    "screens": "node scripts/screens.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-start": "^1.170.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "eurokafa",
+  "name": "Eurokafa",
+  "aliases": ["eurokafa", "euro kafa"],
+  "language": "sr-Latn",
+  "about": "Distributer kafe za kafiće i bistroe širom Srbije. Prodaja na odloženo plaćanje, naplata preko računa u banci.",
+  "repos": [
+    {
+      "name": "eurokafa-demo",
+      "url": "https://github.com/daniloziva/eurokafa-demo.git",
+      "local_source": "../eurokafa-demo",
+      "setup": ["npm install --no-audit --no-fund", "npm run seed"]
+    }
+  ],
+  "functional_sources": [
+    "workspace/eurokafa-demo/README.md",
+    "workspace/eurokafa-demo/docs",
+    "workspace/eurokafa-demo/how-to",
+    "workspace/eurokafa-demo/config"
+  ],
+  "technical_sources": [
+    "workspace/eurokafa-demo/src",
+    "workspace/eurokafa-demo/scripts",
+    "workspace/eurokafa-demo/config"
+  ],
+  "data": {
+    "kind": "sqlite",
+    "schema": "workspace/eurokafa-demo/scripts/schema.sql",
+    "query": "npm --prefix workspace/eurokafa-demo run --silent sql -- \"<SQL>\""
+  },
+  "contacts": [
+    {
+      "name": "Jeca",
+      "side": "client",
+      "role": "finansije i naplata",
+      "reach_via": "Marko"
+    },
+    {
+      "name": "Marko",
+      "side": "vetatek",
+      "role": "vodi klijenta; sva pitanja Jeci idu preko njega"
+    }
+  ],
+  "communication": "Kontakt nije tehnički, ali je temeljan: pitanja prostim jezikom.",
+  "rules": ["Uvek detaljan UAT."],
+  "specifics": [
+    "Kupci su kafići i bistroi; jedan komercijalista vodi više kupaca.",
+    "Uplate se knjiže sa izvoda banke.",
+    "Komercijalne uslove (rok plaćanja, limit, popusti) određuje klijent, ne mi."
+  ]
+}

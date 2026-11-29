@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.output/
+.tanstack/
+.vinxi/
+data/*.db
+data/*.db-*

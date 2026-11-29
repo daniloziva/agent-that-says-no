@@ -1,0 +1,120 @@
+# vtk-vet-demo
+
+An agent kit for Claude Code that **vets a client's request before anyone builds it**. Three agents
+look at the client's system (docs, code, data), one of them says no to what doesn't earn its place,
+and you get a register file with the questions to ask the client (Q) and the assumptions you'll work
+on (ASM).
+
+This is the kit from the talk. It ships with one example client, Eurokafa, so you can run exactly
+what the talk showed, then point it at one of your own clients.
+
+> The kit never contains client code. It points at it: `/vtk-setup` clones a client's repos into
+> `workspace/`, the same way for the example client and for yours.
+
+## Prerequisites
+
+- [Claude Code](https://code.claude.com)
+- git
+- Node 22 or newer (the example client's database uses Node's built-in SQLite)
+
+## (a) Eurokafa, like the talk
+
+```bash
+git clone https://github.com/daniloziva/vtk-vet-demo.git && cd vtk-vet-demo && claude
+```
+
+Inside Claude Code:
+
+```
+/vtk-setup eurokafa
+/vtk-vet Eurokafa: „Treba nam da možemo da stavimo kupca na čekanje.“
+```
+
+`/vtk-setup eurokafa` clones the example client system (`eurokafa-demo`) into `workspace/`, installs
+it and seeds its database. `/vtk-vet` writes one file to `register/`.
+
+Then compare that file with [expected/eurokafa.md](expected/eurokafa.md), or let the checker do the
+first pass:
+
+```bash
+node scripts/check-register.mjs register/<your file>.md eurokafa
+```
+
+A live agent won't reproduce the talk word for word. What matters is that it found the three things:
+**everyone has the same payment term, the credit limit is unused, and payments are entered by hand.**
+The wording of the questions will differ.
+
+Curious what the agents were looking at? The example client is a real (tiny) app:
+
+```bash
+cd workspace/eurokafa-demo && npm run dev   # http://localhost:3000
+```
+
+## (b) One of your own clients
+
+```
+/vtk-add-client
+```
+
+It asks for the client's name, repo URLs, where the docs live, who the contacts are and how to talk to
+them, and any rules (like "always a detailed UAT"). It writes `clients/local/<slug>.json` and clones
+the repos into `workspace/`. Both folders are gitignored.
+
+```
+/vtk-vet <Client>: "<a real request from that client>"
+```
+
+### Worth knowing before you do
+
+- **Where your code goes.** It stays on your machine, in `workspace/`. The agents read it and send what
+  they read to the model, the same way any Claude Code session does. Nothing else is uploaded, and the
+  kit has no server of its own.
+- **Private repos** need your own git access. If `git clone <url>` works in your terminal, it works here.
+- **Repos without docs.** The functional agent will have little to read and will lean on the technical
+  agent. That's a useful finding in itself.
+- **Data.** The technical agent only queries a database if your client map gives it a read-only
+  command, and only with `SELECT`. Point it at a local or test copy, never at production.
+
+## How it works
+
+| Agent | Reads | Can't |
+|-------|-------|-------|
+| `functional` | docs, how-tos, config, screenshots | read code or data |
+| `technical` | code; runs read-only `SELECT`s | write anything |
+| `value` | the draft: findings, questions, proposals | write anything; it's the one that says no |
+
+The `vtk-vet` skill orchestrates: functional and technical run in parallel, the draft goes to `value`,
+and the result is written to `register/<date>-<client>-<summary>.md`.
+
+**Read-only towards clients, enforced twice:**
+
+1. by the agents' tool lists (no agent has Edit or Write), and
+2. by [.claude/settings.json](.claude/settings.json): deny rules for `workspace/`, plus a hook
+   ([.claude/hooks/guard-writes.mjs](.claude/hooks/guard-writes.mjs)) that blocks any file write outside
+   `register/` (and `clients/local/` while onboarding) and obvious write commands inside `workspace/`.
+
+## Layout
+
+```
+.claude/
+  agents/functional.md       docs only
+  agents/technical.md        code + read-only data queries
+  agents/value.md            the agent that says no
+  skills/vtk-vet/            the orchestrator and the register template
+  commands/vtk-setup.md      clones a client's repos into workspace/
+  commands/vtk-add-client.md onboarding for your own client
+  hooks/guard-writes.mjs     blocks writes outside register/
+  settings.json
+clients/
+  eurokafa.json              the example map
+  README.md                  map fields
+  local/                     your clients (gitignored)
+workspace/                   cloned client repos (gitignored)
+register/                    Q and ASM output per request (gitignored)
+expected/eurokafa.md         what a good Eurokafa run finds
+scripts/                     setup-client.mjs, check-register.mjs
+```
+
+## License
+
+TODO before publishing.

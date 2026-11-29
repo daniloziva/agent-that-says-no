@@ -1,0 +1,17 @@
+{
+  "naziv": "Eurokafa — prodaja i naplata",
+  "valuta": "RSD",
+  "jezik": "sr-Latn",
+  "kupci": {
+    "podrazumevani_rok_placanja_dana": 7,
+    "kreditni_limit_provera": true
+  },
+  "porudzbine": {
+    "prefiks_broja": "P-2026-",
+    "statusi": ["nova", "isporucena", "fakturisana"]
+  },
+  "uplate": {
+    "nacin_unosa": "rucno",
+    "ekran": "/izvodi/rucni-unos"
+  }
+}

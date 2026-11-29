@@ -1,0 +1,14 @@
+# client repos cloned by /vtk-setup
+workspace/*
+!workspace/.gitkeep
+
+# your own clients, written by /vtk-add-client: never committed
+clients/local/*
+!clients/local/.gitkeep
+
+# run output
+register/*
+!register/.gitkeep
+
+node_modules/
+.claude/settings.local.json
