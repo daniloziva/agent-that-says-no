@@ -7,11 +7,9 @@ What a good run of
 ```
 
 should find. A live agent will not reproduce the film word for word. **Check the three findings; the
-wording of the questions will differ.** You can also run:
-
-```bash
-node scripts/check-register.mjs register/<your file>.md eurokafa
-```
+wording of the questions will differ.** `/vet` runs the checks in
+[eurokafa.checks.json](eurokafa.checks.json) on its own and shows the result at the end of the run;
+`/history Eurokafa` shows them for every run.
 
 > **Status: DRAFT.** Findings 1–3 are locked and planted in [eurokafa-global-demo](https://github.com/daniloziva/eurokafa-global-demo). The Q and ASM lists
 > below are drafted to match the film's structure (Q1–Q7, ASM1–ASM5) and **must be replaced with the
