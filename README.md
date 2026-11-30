@@ -31,18 +31,18 @@ Inside Claude Code:
 ```
 
 `/setup eurokafa` clones the example client system ([eurokafa-global-demo](https://github.com/daniloziva/eurokafa-global-demo)) into `workspace/`, installs
-it and seeds its database. `/vet` writes one file to `register/`.
-
-Then compare that file with [expected/eurokafa.md](expected/eurokafa.md), or let the checker do the
-first pass:
-
-```bash
-node scripts/check-register.mjs register/<your file>.md eurokafa
-```
+it and seeds its database. `/vet` writes one file to `register/`, then checks it against
+[expected/eurokafa.md](expected/eurokafa.md) right away and shows the result.
 
 A live agent won't reproduce the talk word for word. What matters is that it found the three things:
 **everyone has the same payment term, the credit limit is unused, and payments are entered by hand.**
 The wording of the questions will differ.
+
+Run it a few times and compare:
+
+```
+/history Eurokafa
+```
 
 Curious what the agents were looking at? The example client is a real (tiny) app:
 
@@ -62,7 +62,11 @@ the repos into `workspace/`. Both folders are gitignored.
 
 ```
 /vet <Client>: "<a real request from that client>"
+/history <Client>
 ```
+
+`/history` lists every run for that client, newest first; `/history <Client> latest` shows the last
+one in full.
 
 ### Worth knowing before you do
 
@@ -101,6 +105,7 @@ and the result is written to `register/<date>-<client>-<summary>.md`.
   agents/technical.md        code + read-only data queries
   agents/value.md            the agent that says no
   skills/vet/            the orchestrator and the register template
+  skills/history/        past runs per client
   commands/setup.md      clones a client's repos into workspace/
   commands/add-client.md onboarding for your own client
   hooks/guard-writes.mjs     blocks writes outside register/
@@ -112,7 +117,7 @@ clients/
 workspace/                   cloned client repos (gitignored)
 register/                    Q and ASM output per request (gitignored)
 expected/eurokafa.md         what a good Eurokafa run finds
-scripts/                     setup-client.mjs, check-register.mjs
+scripts/                     setup-client.mjs, check-register.mjs (run by /vet and /history)
 ```
 
 ## License
