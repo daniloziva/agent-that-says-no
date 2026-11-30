@@ -53,12 +53,23 @@ cd workspace/eurokafa-global-demo && npm run dev   # http://localhost:3000
 ## (b) One of your own clients
 
 ```
-/add-client
+/add-client My Client https://github.com/me/my-client-app.git
 ```
 
-It asks for the client's name, repo URLs, where the docs live, who the contacts are and how to talk to
-them, and any rules (like "always a detailed UAT"). It writes `clients/local/<slug>.json` and clones
-the repos into `workspace/`. Both folders are gitignored.
+A local folder works too: `/add-client My Client ~/code/my-client-app`. It is copied into
+`workspace/` without `.env` files or build output; the original is never touched.
+
+It takes about five minutes:
+
+1. It fetches the code and scans it (`scripts/scan-client.mjs`): README, docs, how-tos, screenshots,
+   config, code folders, schema, and any local SQLite database.
+2. It asks only what the code can't tell: who sends requests and who you talk to them through, how
+   to word questions for them, and the rules that always apply (like "always a detailed UAT").
+3. It writes `clients/local/<slug>.json` and checks it (`scripts/check-client.mjs`): paths exist, the
+   read-only query runs, and there are no passwords in the map.
+
+`clients/local/` and `workspace/` are gitignored. For Postgres, MySQL or SQL Server, see the query
+templates in [clients/README.md](clients/README.md).
 
 ```
 /vet <Client>: "<a real request from that client>"
@@ -102,7 +113,7 @@ and the result is written to `register/<date>-<client>-<summary>.md`.
   agents/value.md            the agent that says no
   skills/vet/            the orchestrator and the register template
   commands/setup.md      clones a client's repos into workspace/
-  commands/add-client.md onboarding for your own client
+  skills/add-client/     onboarding for your own client
   hooks/guard-writes.mjs     blocks writes outside register/
   settings.json
 clients/
@@ -112,7 +123,8 @@ clients/
 workspace/                   cloned client repos (gitignored)
 register/                    Q and ASM output per request (gitignored)
 expected/eurokafa.md         what a good Eurokafa run finds
-scripts/                     setup-client.mjs, check-register.mjs
+scripts/                     setup-client.mjs, scan-client.mjs, check-client.mjs,
+                             sql-sqlite.mjs, check-register.mjs
 ```
 
 ## License
