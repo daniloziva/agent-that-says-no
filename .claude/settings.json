@@ -13,7 +13,11 @@
       "Bash(npm --prefix workspace/* run --silent sql *)",
       "Bash(ls:*)",
       "Bash(git -C workspace/* log:*)",
-      "Bash(git -C workspace/* show:*)"
+      "Bash(git -C workspace/* show:*)",
+      "Edit(./clients/local/**)",
+      "Bash(node scripts/scan-client.mjs:*)",
+      "Bash(node scripts/check-client.mjs:*)",
+      "Bash(node scripts/sql-sqlite.mjs:*)"
     ],
     "deny": [
       "Edit(./workspace/**)",
