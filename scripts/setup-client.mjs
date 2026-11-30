@@ -3,9 +3,10 @@
 //   node scripts/setup-client.mjs <slug>
 // Map: clients/<slug>.json or clients/local/<slug>.json.
 // Per repo: an existing workspace/<name> is left alone; otherwise copy from local_source if it
-// exists (the monorepo during development), else git clone the url.
+// exists (a folder on this machine, copied without .env files or build output), else git clone the url.
 import { execSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,7 +26,12 @@ const map = JSON.parse(readFileSync(mapPath, 'utf8'))
 const workspace = join(kit, 'workspace')
 mkdirSync(workspace, { recursive: true })
 
-const SKIP = new Set(['node_modules', '.git', 'dist', '.output', '.tanstack'])
+const SKIP = new Set([
+  'node_modules', '.git', 'dist', 'build', '.output', '.next', '.nuxt', '.tanstack', '.svelte-kit',
+  'coverage', 'target', 'bin', 'obj', '.venv', 'venv', '__pycache__', '.idea', '.vscode', '.cache',
+])
+// Never copy secrets from a local folder: .env, .env.local, … (.env.example is fine).
+const SECRET = /^\.env(\.(?!example$|sample$|template$)[\w.-]+)?$/
 const run = (cmd, cwd) => {
   console.log(`  $ ${cmd}`)
   execSync(cmd, { cwd, stdio: 'inherit' })
@@ -38,15 +44,18 @@ for (const repo of map.repos ?? []) {
   if (existsSync(dest)) {
     console.log(`  already in workspace/${repo.name}, leaving it as it is (delete the folder to fetch it again)`)
   } else {
-    const local = repo.local_source ? resolve(kit, repo.local_source) : null
+    const local = repo.local_source ? resolve(kit, repo.local_source.replace(/^~(?=\/|$)/, homedir())) : null
     if (local && existsSync(local)) {
       console.log(`  copying from ${repo.local_source}`)
       cpSync(local, dest, {
         recursive: true,
-        filter: (src) => !SKIP.has(basename(src)) && !/\.db(-\w+)?$/.test(src),
+        filter: (src) => !SKIP.has(basename(src)) && !SECRET.test(basename(src)),
       })
     } else if (repo.url) {
       run(`git clone --depth 1 ${JSON.stringify(repo.url)} ${JSON.stringify(dest)}`, workspace)
+    } else if (local) {
+      console.error(`  folder not found: ${local} (from local_source "${repo.local_source}")`)
+      process.exit(1)
     } else {
       console.error(`  no url and no local_source for ${repo.name}`)
       process.exit(1)
