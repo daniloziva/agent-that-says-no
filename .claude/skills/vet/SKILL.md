@@ -61,7 +61,18 @@ Launch `value` with: the request verbatim, the client map, and the full draft. T
 ## 5. Write the register
 
 Write exactly one file: `register/<YYYY-MM-DD>-<slug>-<3-5-word-kebab-summary>.md`, using
-[register-template.md](register-template.md), with its headings in the client's language. This is the only file you write. The file is the backup; the chat is where the user reviews. Reply in chat with:
+[register-template.md](register-template.md), with its headings in the client's language. If that
+name is taken (a second run the same day), add `-2`, `-3`… before `.md`. This is the only file you
+write. The file is the backup; the chat is where the user reviews.
+
+## 6. Check it, right away
+
+If `expected/<slug>.checks.json` exists (the Eurokafa example has one), run
+`node scripts/check-register.mjs <register file> <slug>` yourself. The person never has to.
+
+## 7. Reply
+
+Reply in chat with:
 
 - the three to five most important findings in one line each,
 - **the questions in full**, in the client's language, as one block ready to forward to the contact
@@ -69,8 +80,10 @@ Write exactly one file: `register/<YYYY-MM-DD>-<slug>-<3-5-word-kebab-summary>.m
   _Iz nalaza…_ lines,
 - the assumptions in full, in the client's language, as a second block,
 - the approved scope and anything to report to our side separately, in one or two lines,
-- the register path, and for the Eurokafa example: "Compare with expected/eurokafa.md, or run
-  `node scripts/check-register.mjs <register file> eurokafa`."
+- the register path,
+- if step 6 ran: one line per check, ✓ or ✗ with its label, then "All checks passed" or what is
+  missing, and "Full expected result: expected/<slug>.md",
+- last line: "All runs for this client: /history <Client>".
 
 Then invite the user to review: they may reword, drop, merge or add questions and assumptions.
 Apply every change to the register file as well, and show the updated block again until they say it
