@@ -104,10 +104,10 @@ and the result is written to `register/<date>-<client>-<summary>.md`.
   agents/functional.md       docs only
   agents/technical.md        code + read-only data queries
   agents/value.md            the agent that says no
-  skills/vet/            the orchestrator and the register template
-  skills/history/        past runs per client
-  commands/setup.md      clones a client's repos into workspace/
-  commands/add-client.md onboarding for your own client
+  skills/vet/                the orchestrator and the register template
+  skills/history/            past runs per client
+  commands/setup.md          clones a client's repos into workspace/
+  commands/add-client.md     onboarding for your own client
   hooks/guard-writes.mjs     blocks writes outside register/
   settings.json
 clients/
@@ -117,7 +117,7 @@ clients/
 workspace/                   cloned client repos (gitignored)
 register/                    Q and ASM output per request (gitignored)
 expected/eurokafa.md         what a good Eurokafa run finds
-scripts/                     setup-client.mjs, check-register.mjs (run by /vet and /history)
+scripts/                     setup-client.mjs, check-register.mjs (run by /vet, /history)
 ```
 
 ## License
