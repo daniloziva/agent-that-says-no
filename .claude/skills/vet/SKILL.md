@@ -61,13 +61,20 @@ Launch `value` with: the request verbatim, the client map, and the full draft. T
 ## 5. Write the register
 
 Write exactly one file: `register/<YYYY-MM-DD>-<slug>-<3-5-word-kebab-summary>.md`, using
-[register-template.md](register-template.md), with its headings in the client's language. This is the only file you write. Then reply in chat with:
+[register-template.md](register-template.md), with its headings in the client's language. This is the only file you write. The file is the backup; the chat is where the user reviews. Reply in chat with:
 
-- the register path,
 - the three to five most important findings in one line each,
-- the number of questions and assumptions,
-- for the Eurokafa example, a reminder: "Compare with expected/eurokafa.md, or run
+- **the questions in full**, in the client's language, as one block ready to forward to the contact
+  (address it through the `reach_via` person if the map has one), without the internal
+  _Iz nalaza…_ lines,
+- the assumptions in full, in the client's language, as a second block,
+- the approved scope and anything to report to our side separately, in one or two lines,
+- the register path, and for the Eurokafa example: "Compare with expected/eurokafa.md, or run
   `node scripts/check-register.mjs <register file> eurokafa`."
+
+Then invite the user to review: they may reword, drop, merge or add questions and assumptions.
+Apply every change to the register file as well, and show the updated block again until they say it
+is ready to forward. Never send anything to the client yourself.
 
 ## Ground rules
 
