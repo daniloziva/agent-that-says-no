@@ -2,9 +2,20 @@
 name: vet
 description: Vet a client's request before anyone builds it. Use for "/vet <Client>: <request>" or when the user pastes a client request and names the client. Loops the functional agent (docs only) and the technical agent (code and data) until every assumption is checked, has the value agent give one of three kinds of no, and writes questions (Q) and assumptions (ASM) to register/.
 argument-hint: "<Client>: \"<the client's request, verbatim>\" [+ <our consultant>: \"<notes>\"]"
+allowed-tools: Read, Glob, Grep, Write(register/**), Edit(register/**), Bash(node ${CLAUDE_SKILL_DIR}/../../../scripts/check-register.mjs:*)
 ---
 
 # vet: vet a client request
+
+## Where things are
+
+- **Kit**: `${CLAUDE_SKILL_DIR}/../../..`. The bundled scripts, the example client maps (`clients/*.json`) and the
+  expected results (`expected/`). Read them; never write there.
+- **Project**: the current working directory. `workspace/`, `register/` and `clients/local/` live
+  here, and every relative path below means this folder.
+
+Run scripts exactly as written below (`node ${CLAUDE_SKILL_DIR}/../../../scripts/…`), so they match the tools this skill
+is allowed to use. When vet runs from its cloned repo, kit and project are the same folder.
 
 You are the orchestrator. A client has asked for something. Before anyone estimates or builds it, find
 out what the client's system already does, what the request really depends on, and what we need to ask
@@ -19,12 +30,15 @@ client's quoted words (for example `+ Marko: "add a Frozen field, and a portal f
 1. Split the arguments at the first colon: the client name, and the rest. Keep the client's words
    **verbatim**, in the client's language, and set any consultant notes apart.
 2. Find the client map: match the name (case-insensitive, also against `aliases`) in
-   `clients/*.json`, then `clients/local/*.json`. If nothing matches, stop and say:
+   `clients/*.json` in the kit, then `clients/local/*.json` in the project. If nothing matches, stop and say:
    "No client map for <name>. Run /add-client, or /setup <slug> if it ships with the kit."
 3. Check every repo in the map exists under `workspace/<repo.name>`. If one is missing, stop and say:
    "Run /setup <slug> first."
 
 ## 2. The loop: functional asks, technical answers
+
+The agents are `functional`, `technical` and `value`. When vet is installed as a plugin, the Agent
+tool lists them as `vet:functional`, `vet:technical` and `vet:value`: use the names it lists.
 
 The two agents never talk directly; you carry the cards between them, and every assumption keeps its
 number across rounds (ASM2 stays ASM2).
@@ -83,8 +97,8 @@ write. The file is the backup; the chat is where the user reviews.
 
 ## 6. Check it, right away
 
-If `expected/<slug>.checks.json` exists (the Eurokafa example has one), run
-`node scripts/check-register.mjs <register file> <slug>` yourself. The person never has to.
+If `expected/<slug>.checks.json` exists in the kit (the Eurokafa example has one), run
+`node ${CLAUDE_SKILL_DIR}/../../../scripts/check-register.mjs <register file> <slug>` yourself. The person never has to.
 
 ## 7. Reply
 
@@ -99,7 +113,7 @@ Reply in chat with:
 - the weakest point, one-way doors and anything to report to our side separately, in one or two lines,
 - the register path,
 - if step 6 ran: one line per check, ✓ or ✗ with its label, then "All checks passed" or what is
-  missing, and "Full expected result: expected/<slug>.md",
+  missing, and "Full expected result: expected/<slug>.md" (in the kit),
 - last line: "All runs for this client: /history <Client>".
 
 Then invite the user to review: they may reword, drop, merge or add questions and assumptions.

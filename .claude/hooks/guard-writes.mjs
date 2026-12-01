@@ -4,7 +4,8 @@
 // and the deny rules in settings.json.
 //
 // Exit 0 = allow, exit 2 = block (stderr is shown to Claude).
-import { isAbsolute, relative, resolve } from 'node:path'
+import { existsSync } from 'node:fs'
+import { isAbsolute, join, relative, resolve } from 'node:path'
 
 const WRITABLE = ['register', 'clients/local']
 
@@ -12,6 +13,9 @@ let raw = ''
 for await (const chunk of process.stdin) raw += chunk
 const input = JSON.parse(raw || '{}')
 const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+// Only guard vet projects (marked by .vet, written by setup-client.mjs). When vet is installed as a
+// plugin this hook runs in every project, and it must not get in the way of normal work elsewhere.
+if (!existsSync(join(root, '.vet'))) process.exit(0)
 const tool = input.tool_name
 const args = input.tool_input || {}
 
@@ -29,7 +33,7 @@ if (tool === 'Bash') {
     /\bsed\s+(-[a-zA-Z]*i|--in-place)/.test(cmd) ||
     /\bgit\b[^|;&]*\b(commit|push|reset|checkout|switch|clean|apply|am|rebase|merge|restore|stash|rm|mv)\b/.test(cmd) ||
     /\bnpm\b[^|;&]*\b(install|i|ci|update|uninstall|run\s+(seed|migrate|db:\S+))\b/.test(cmd)
-  if (touchesWorkspace && writes && !/^node scripts\/setup-client\.mjs\b/.test(cmd.trim())) {
+  if (touchesWorkspace && writes && !/^node\s+\S*scripts\/setup-client\.mjs\b/.test(cmd.trim())) {
     block('this command looks like it changes a client repo under workspace/. vet is read-only towards clients.')
   }
   process.exit(0)

@@ -1,0 +1,14 @@
+{
+  "name": "agent-that-says-no",
+  "owner": { "name": "daniloziva" },
+  "metadata": {
+    "description": "vet: three agents check a client's request against their real system before anyone builds it, and one of them says no."
+  },
+  "plugins": [
+    {
+      "name": "vet",
+      "source": "./",
+      "description": "Vet a client's request before anyone builds it: functional, technical and value agents, /setup, /vet, /history and /add-client, with the Eurokafa example."
+    }
+  ]
+}

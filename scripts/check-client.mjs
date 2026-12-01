@@ -9,12 +9,16 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const kit = fileURLToPath(new URL('..', import.meta.url))
+// Kit (this folder's parent): bundled scripts, example maps, expected results. Project (the
+// current directory): workspace/, register/, clients/local/. Same folder when run from the repo;
+// different when vet is installed as a plugin.
+const home = process.cwd()
 const slug = process.argv[2]
 if (!slug) {
   console.error('Usage: node scripts/check-client.mjs <client-slug>')
   process.exit(1)
 }
-const mapPath = [join(kit, 'clients', `${slug}.json`), join(kit, 'clients', 'local', `${slug}.json`)].find(existsSync)
+const mapPath = [join(kit, 'clients', `${slug}.json`), join(home, 'clients', 'local', `${slug}.json`)].find(existsSync)
 if (!mapPath) {
   console.error(`FAIL  no client map for "${slug}" in clients/ or clients/local/`)
   process.exit(1)
@@ -27,7 +31,7 @@ let map
 try {
   map = JSON.parse(raw)
 } catch (e) {
-  console.error(`FAIL  ${mapPath.replace(kit, '')} is not valid JSON: ${e.message}`)
+  console.error(`FAIL  ${mapPath.replace(kit, '').replace(home + '/', '')} is not valid JSON: ${e.message}`)
   process.exit(1)
 }
 
@@ -53,13 +57,13 @@ else {
 // Paths
 for (const r of map.repos ?? []) {
   if (!r.name) errors.push('every repo needs a name')
-  else if (!existsSync(join(kit, 'workspace', r.name))) errors.push(`workspace/${r.name} is missing: run node scripts/setup-client.mjs ${slug}`)
+  else if (!existsSync(join(home, 'workspace', r.name))) errors.push(`workspace/${r.name} is missing: run node scripts/setup-client.mjs ${slug}`)
   if (!r.url && !r.local_source) errors.push(`repo ${r.name}: needs url or local_source`)
 }
 for (const key of ['functional_sources', 'technical_sources']) {
   for (const p of map[key] ?? []) {
     if (!p.startsWith('workspace/')) errors.push(`${key}: "${p}" must be a path under workspace/`)
-    else if (!existsSync(join(kit, p))) errors.push(`${key}: "${p}" does not exist`)
+    else if (!existsSync(join(home, p))) errors.push(`${key}: "${p}" does not exist`)
   }
 }
 const srcIntoCode = (map.functional_sources ?? []).filter((p) => /(^|\/)(src|app|lib|server|api|backend)(\/|$)/.test(p.replace(/^workspace\/[^/]+\//, '')))
@@ -80,13 +84,13 @@ if (map.data) {
   else if (errors.length === 0) {
     try {
       const cmd = q.replace('<SQL>', 'SELECT 1 AS ok')
-      execSync(cmd, { cwd: kit, stdio: 'pipe', timeout: 30000 })
+      execSync(cmd, { cwd: home, stdio: 'pipe', timeout: 30000 })
       console.log('PASS  data.query runs (SELECT 1)')
     } catch (e) {
       errors.push(`data.query failed on SELECT 1: ${String(e.stderr || e.message).trim().split('\n')[0]}`)
     }
   }
-  if (map.data.schema && !existsSync(join(kit, map.data.schema))) warnings.push(`data.schema "${map.data.schema}" does not exist`)
+  if (map.data.schema && !existsSync(join(home, map.data.schema))) warnings.push(`data.schema "${map.data.schema}" does not exist`)
 } else {
   warnings.push('no data section: the technical agent will work from code alone and cannot count anything.')
 }

@@ -8,12 +8,16 @@ import { extname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const kit = fileURLToPath(new URL('..', import.meta.url))
+// Kit (this folder's parent): bundled scripts, example maps, expected results. Project (the
+// current directory): workspace/, register/, clients/local/. Same folder when run from the repo;
+// different when vet is installed as a plugin.
+const home = process.cwd()
 const slug = process.argv[2]
 if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
   console.error('Usage: node scripts/scan-client.mjs <client-slug>')
   process.exit(1)
 }
-const mapPath = [join(kit, 'clients', `${slug}.json`), join(kit, 'clients', 'local', `${slug}.json`)].find(existsSync)
+const mapPath = [join(kit, 'clients', `${slug}.json`), join(home, 'clients', 'local', `${slug}.json`)].find(existsSync)
 if (!mapPath) {
   console.error(`No client map for "${slug}". Write clients/local/${slug}.json first.`)
   process.exit(1)
@@ -42,8 +46,8 @@ const MAX_FILES = 60000
 const out = { client: map.name, repos: [], suggested: { functional_sources: [], technical_sources: [] }, notes: [] }
 
 for (const repo of map.repos ?? []) {
-  const root = join(kit, 'workspace', repo.name)
-  const rel = (p) => relative(kit, p).split('\\').join('/')
+  const root = join(home, 'workspace', repo.name)
+  const rel = (p) => relative(home, p).split('\\').join('/')
   if (!existsSync(root)) {
     out.notes.push(`workspace/${repo.name} is missing: run node scripts/setup-client.mjs ${slug} first.`)
     continue

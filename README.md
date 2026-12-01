@@ -11,6 +11,41 @@ what the talk showed, then point it at one of your own clients.
 > The kit never contains client code. It points at it: `/setup` clones a client's repos into
 > `workspace/`, the same way for the example client and for yours.
 
+## Install
+
+You can install vet as a plugin, or clone this repo. Both give you the same `/setup`, `/vet`,
+`/history` and `/add-client`, and the same three agents.
+
+### In Claude (one click)
+
+If your organization has published vet to its plugin library on claude.ai, install **vet** from that
+library in one click. It is then available in Claude Code too, including the VS Code extension.
+
+To put it in your organization's library, an admin uploads this repo's plugin (the folder with
+`.claude-plugin/plugin.json`) to the organization's plugins on claude.ai, or asks Claude Code to
+publish it to the organization.
+
+### In Claude Code (CLI or VS Code)
+
+```
+/plugin marketplace add daniloziva/agent-that-says-no
+/plugin install vet@agent-that-says-no
+```
+
+In the VS Code extension you can also type `/plugins`, open **Marketplaces**, add
+`daniloziva/agent-that-says-no`, then install **vet** from **Plugins**.
+
+Then open an empty folder for your vet work and start Claude Code there. vet keeps `workspace/`
+(client repos), `register/` (output) and `clients/local/` (your clients) in that folder. `/setup` also
+writes a `.vet` file there, which switches on the write guard for that folder only. Installed as a plugin, the
+commands carry the plugin's name: `/vet:setup eurokafa`, `/vet:vet Eurokafa: "…"`, `/vet:history`,
+`/vet:add-client`. The repo's permission rules (`.claude/settings.json`) don't come with a plugin, so expect a few more
+approval prompts than in the cloned repo; the guard hook does come with it.
+
+### Or clone the repo
+
+That is what the rest of this README shows.
+
 ## Prerequisites
 
 - [Claude Code](https://code.claude.com)
@@ -107,20 +142,29 @@ and the result is written to `register/<date>-<client>-<summary>.md`.
 2. by [.claude/settings.json](.claude/settings.json): deny rules for `workspace/`, plus a hook
    ([.claude/hooks/guard-writes.mjs](.claude/hooks/guard-writes.mjs)) that blocks any file write outside
    `register/` (and `clients/local/` while onboarding) and obvious write commands inside `workspace/`.
+   The plugin ships the same hook ([hooks/hooks.json](hooks/hooks.json)). It only acts in a folder
+   with a `.vet` file, which `/setup` writes, so it never gets in the way of your other projects.
 
 ## Layout
 
 ```
+agents/
+  functional.md              docs only
+  technical.md               code + read-only data queries
+  value.md                   the agent that says no
 .claude/
-  agents/functional.md       docs only
-  agents/technical.md        code + read-only data queries
-  agents/value.md            the agent that says no
+  agents -> ../agents        link, so the cloned repo finds the same agents
   skills/vet/                the orchestrator and the register template
   skills/history/            past runs per client
   skills/add-client/         onboarding for your own client
-  commands/setup.md          clones a client's repos into workspace/
+  skills/setup/              clones a client's repos into workspace/
   hooks/guard-writes.mjs     blocks writes outside register/
   settings.json
+.claude-plugin/
+  plugin.json                the plugin manifest (name: vet)
+  marketplace.json           this repo as a one-plugin marketplace
+hooks/hooks.json             the guard hook, as the plugin ships it
+.vet                         marks a folder as a vet project (switches the guard on)
 clients/
   eurokafa.json              the example map
   README.md                  map fields

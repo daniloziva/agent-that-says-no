@@ -1,0 +1,1 @@
+vet project: the guard hook allows writes only to register/ and clients/local/ here.

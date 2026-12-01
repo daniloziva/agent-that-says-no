@@ -1,0 +1,17 @@
+{
+  "name": "vet",
+  "description": "Vet a client's request before anyone builds it. Three agents read the client's docs, code and data; the value agent says no to what doesn't earn its place; you get a register with questions (Q) and assumptions (ASM).",
+  "author": {
+    "name": "daniloziva"
+  },
+  "homepage": "https://github.com/daniloziva/agent-that-says-no",
+  "repository": "https://github.com/daniloziva/agent-that-says-no",
+  "keywords": [
+    "requirements",
+    "discovery",
+    "client",
+    "review"
+  ],
+  "skills": "./.claude/skills/",
+  "hooks": "./hooks/hooks.json"
+}

@@ -2,10 +2,20 @@
 name: add-client
 description: Add one of your own clients to vet in a few minutes. Use for "/add-client", "add my client", "point this at my code", or when someone wants to run /vet on a client that has no map yet. Takes a name and a git URL or local folder, fetches the code into workspace/, scans it to fill in where the docs, code and data are, asks only what the code can't tell (contacts, tone, rules), writes clients/local/<slug>.json and checks it.
 argument-hint: "[<Client name> <git URL or folder path>]"
-allowed-tools: Read, Glob, Grep, Write(clients/local/**), Edit(clients/local/**), Bash(node scripts/setup-client.mjs:*), Bash(node scripts/scan-client.mjs:*), Bash(node scripts/check-client.mjs:*), AskUserQuestion
+allowed-tools: Read, Glob, Grep, Write(clients/local/**), Edit(clients/local/**), Bash(node ${CLAUDE_SKILL_DIR}/../../../scripts/setup-client.mjs:*), Bash(node ${CLAUDE_SKILL_DIR}/../../../scripts/scan-client.mjs:*), Bash(node ${CLAUDE_SKILL_DIR}/../../../scripts/check-client.mjs:*), AskUserQuestion
 ---
 
 # add-client: add your own client to vet
+
+## Where things are
+
+- **Kit**: `${CLAUDE_SKILL_DIR}/../../..`. The bundled scripts, the example client maps (`clients/*.json`) and the
+  expected results (`expected/`). Read them; never write there.
+- **Project**: the current working directory. `workspace/`, `register/` and `clients/local/` live
+  here, and every relative path below means this folder.
+
+Run scripts exactly as written below (`node ${CLAUDE_SKILL_DIR}/../../../scripts/…`), so they match the tools this skill
+is allowed to use. When vet runs from its cloned repo, kit and project are the same folder.
 
 Goal: from "here is my repo" to a working `/vet` in under five minutes. Read what the code can tell,
 ask only what it can't, and ask everything in at most two rounds. The output is one file,
@@ -28,21 +38,21 @@ In **one** chat message, ask for whatever is still missing, with an example for 
    Optional: if they skip it, use "the client" and "you".
 
 Do not ask anything else yet. Derive the `slug` (lowercase, a-z0-9 and dashes) and each repo's `name`
-(the last part of the URL or folder, without `.git`). If `clients/<slug>.json` or
-`clients/local/<slug>.json` already exists, ask whether to update it or pick another name.
+(the last part of the URL or folder, without `.git`). If `clients/<slug>.json` (kit) or
+`clients/local/<slug>.json` (project) already exists, ask whether to update it or pick another name.
 
 ## 2. Fetch and scan
 
 1. Write a starter map to `clients/local/<slug>.json`: `slug`, `name`, `language` (the language the
    person writes in), `repos` (each with `name` and `url` or `local_source`), empty
    `functional_sources` and `technical_sources`, the contacts from step 1, `communication: ""`.
-2. Run `node scripts/setup-client.mjs <slug>`.
+2. Run `node ${CLAUDE_SKILL_DIR}/../../../scripts/setup-client.mjs <slug>`.
    - A private repo fails to clone: say "This repo needs your own git access (SSH key or a credential
      helper). Check that `git clone <url>` works in a terminal, then run /add-client again." Do not
      touch credentials.
    - A folder is copied into `workspace/` without `.env` files, `node_modules` or build output. The
      agents read the copy and never touch the original.
-3. Run `node scripts/scan-client.mjs <slug>`. It returns, per repo: the stack, README, doc folders,
+3. Run `node ${CLAUDE_SKILL_DIR}/../../../scripts/scan-client.mjs <slug>`. It returns, per repo: the stack, README, doc folders,
    screenshots, config, code folders, schema, migrations, local SQLite files and package scripts,
    plus a `suggested` block and `notes`. Trust it; do not re-search the repo by hand. Read at most
    the README's first 40 lines to write `about` in one sentence.
@@ -66,7 +76,7 @@ Ask these together in a single AskUserQuestion call (recommended option first):
     (Recommended)", "Yes, a local or test Postgres/MySQL/SQL Server".
 - **Language**, only if it is unclear from the conversation: Options: "Serbian (Latin)", "English".
 
-For a Postgres/MySQL/SQL Server answer, use the matching template from clients/README.md. The
+For a Postgres/MySQL/SQL Server answer, use the matching template from clients/README.md in the kit. The
 connection goes in an environment variable (for example `$VET_DB_URL`) that the person sets in their
 own shell, never in the map. Tell them to point it at a local or test copy, never production.
 
@@ -77,7 +87,7 @@ own shell, never in the map. Tell them to point it at a local or test copy, neve
    `specifics` (one fact per line, for example "Payment terms are set by the client, not by us.").
    The functional sources must stay what a user sees (docs, README, how-tos, config, screenshots):
    never code folders.
-2. Run `node scripts/check-client.mjs <slug>`. Fix every FAIL in the map and run it again until it
+2. Run `node ${CLAUDE_SKILL_DIR}/../../../scripts/check-client.mjs <slug>`. Fix every FAIL in the map and run it again until it
    says OK. Show WARN lines to the person in one sentence each; they are not blockers.
 3. Show a short summary, not the JSON: the repos, what the functional agent reads, what the
    technical agent reads, data yes/no, contacts, tone and rules. Ask "Anything to change?" and
